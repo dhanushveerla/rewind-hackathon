@@ -1,0 +1,146 @@
+{
+  "rows": [
+    {
+      "id": "89-71",
+      "time": 40,
+      "workspace": "North",
+      "action": "Session activity",
+      "result": "Review",
+      "evidence": "Closed session"
+    },
+    {
+      "id": "89-55",
+      "time": 22,
+      "workspace": "North",
+      "action": "Session activity",
+      "result": "Review",
+      "evidence": "Closed session"
+    },
+    {
+      "id": "89-68",
+      "time": 20,
+      "workspace": "North",
+      "action": "Sign-in",
+      "result": "Clear",
+      "evidence": "\u2014"
+    },
+    {
+      "id": "89-37",
+      "time": 19,
+      "workspace": "North",
+      "action": "Report download",
+      "result": "Review",
+      "evidence": "Approval missing"
+    },
+    {
+      "id": "89-41",
+      "time": 19,
+      "workspace": "North",
+      "action": "Session activity",
+      "result": "Review",
+      "evidence": "Closed session"
+    },
+    {
+      "id": "89-24",
+      "time": 16,
+      "workspace": "North",
+      "action": "Admin change",
+      "result": "Review",
+      "evidence": "Role disagreed"
+    },
+    {
+      "id": "89-93",
+      "time": 12,
+      "workspace": "South",
+      "action": "Report download",
+      "result": "Clear",
+      "evidence": "\u2014"
+    },
+    {
+      "id": "89-17",
+      "time": 8,
+      "workspace": "North",
+      "action": "Sign-in",
+      "result": "Review",
+      "evidence": "Verification disagreed"
+    },
+    {
+      "id": "89-28",
+      "time": 8,
+      "workspace": "North",
+      "action": "Admin change",
+      "result": "Review",
+      "evidence": "Workspace disagreed"
+    }
+  ],
+  "cards": {
+    "Records": 9,
+    "Findings": 7,
+    "Clear": 2
+  },
+  "export": [
+    {
+      "id": "89-71",
+      "time": 40,
+      "workspace": "North",
+      "action": "Session activity",
+      "result": "Review"
+    },
+    {
+      "id": "89-55",
+      "time": 22,
+      "workspace": "North",
+      "action": "Session activity",
+      "result": "Review"
+    },
+    {
+      "id": "89-68",
+      "time": 20,
+      "workspace": "North",
+      "action": "Sign-in",
+      "result": "Clear"
+    },
+    {
+      "id": "89-37",
+      "time": 19,
+      "workspace": "North",
+      "action": "Report download",
+      "result": "Review"
+    },
+    {
+      "id": "89-41",
+      "time": 19,
+      "workspace": "North",
+      "action": "Session activity",
+      "result": "Review"
+    },
+    {
+      "id": "89-24",
+      "time": 16,
+      "workspace": "North",
+      "action": "Admin change",
+      "result": "Review"
+    },
+    {
+      "id": "89-93",
+      "time": 12,
+      "workspace": "South",
+      "action": "Report download",
+      "result": "Clear"
+    },
+    {
+      "id": "89-17",
+      "time": 8,
+      "workspace": "North",
+      "action": "Sign-in",
+      "result": "Review"
+    },
+    {
+      "id": "89-28",
+      "time": 8,
+      "workspace": "North",
+      "action": "Admin change",
+      "result": "Review"
+    }
+  ]
+}

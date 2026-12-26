@@ -1,0 +1,130 @@
+{
+  "payouts": [
+    {
+      "id": "Batch A",
+      "provider": "Pine",
+      "close": 40,
+      "paid": 464,
+      "fee": 7
+    },
+    {
+      "id": "Batch A",
+      "provider": "Oak",
+      "close": 47,
+      "paid": 464,
+      "fee": 3
+    }
+  ],
+  "entries": [
+    {
+      "id": "R1",
+      "kind": "refund",
+      "amount": 424,
+      "currency": "USD",
+      "effective": 26,
+      "posted": 27,
+      "revision": 1,
+      "provider": "Pine",
+      "batch": "Batch A",
+      "parent": "S1"
+    },
+    {
+      "id": "S4",
+      "kind": "sale",
+      "amount": 70,
+      "currency": "USD",
+      "effective": 25,
+      "posted": 25,
+      "revision": 1,
+      "provider": "Oak",
+      "batch": "Batch A",
+      "parent": ""
+    },
+    {
+      "id": "S1",
+      "kind": "sale",
+      "amount": 484,
+      "currency": "USD",
+      "effective": 25,
+      "posted": 45,
+      "revision": 2,
+      "provider": "Pine",
+      "batch": "Batch A",
+      "parent": ""
+    },
+    {
+      "id": "S2",
+      "kind": "sale",
+      "amount": 151,
+      "currency": "CAD",
+      "effective": 25,
+      "posted": 25,
+      "revision": 1,
+      "provider": "Pine",
+      "batch": "Batch A",
+      "parent": ""
+    },
+    {
+      "id": "R2",
+      "kind": "refund",
+      "amount": 90,
+      "currency": "USD",
+      "effective": 27,
+      "posted": 28,
+      "revision": 1,
+      "provider": "Pine",
+      "batch": "Batch A",
+      "parent": "S1"
+    },
+    {
+      "id": "S1",
+      "kind": "sale",
+      "amount": 464,
+      "currency": "USD",
+      "effective": 25,
+      "posted": 25,
+      "revision": 1,
+      "provider": "Pine",
+      "batch": "Batch A",
+      "parent": ""
+    },
+    {
+      "id": "S3",
+      "kind": "sale",
+      "amount": 231,
+      "currency": "USD",
+      "effective": 25,
+      "posted": 43,
+      "revision": 1,
+      "provider": "Pine",
+      "batch": "Batch A",
+      "parent": ""
+    }
+  ],
+  "rates": {
+    "USD": {
+      "0": [
+        1,
+        1
+      ],
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        1,
+        1
+      ]
+    },
+    "CAD": {
+      "0": [
+        1,
+        2
+      ],
+      "1": [
+        3,
+        4
+      ]
+    }
+  }
+}

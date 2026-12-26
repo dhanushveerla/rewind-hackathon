@@ -1,0 +1,23 @@
+{
+  "title": "Admin Access Review",
+  "domain": "Cybersecurity",
+  "short": "Investigate unexpected admin activity.",
+  "beginner": "Open Quick example. Select North. Find the sign-in marked Clear even though the verification record was rejected. Compare the row, the findings count and the downloaded report.",
+  "expected": "North should show two rows, with one finding. South appears only when you select South or All workspaces.",
+  "control": "workspace",
+  "label": "Workspace",
+  "options": "reports",
+  "field": "workspace",
+  "detail": "session_records",
+  "secondary": null,
+  "sources": [
+    [
+      "reports",
+      "Access reports"
+    ],
+    [
+      "session_records",
+      "Session history"
+    ]
+  ]
+}

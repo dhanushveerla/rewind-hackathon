@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "id": "Batch A",
+      "provider": "Oak",
+      "close": 47,
+      "entries": 1,
+      "net": 67,
+      "paid": 464,
+      "difference": 397,
+      "state": "Open"
+    },
+    {
+      "id": "Batch A",
+      "provider": "Pine",
+      "close": 40,
+      "entries": 3,
+      "net": 146,
+      "paid": 464,
+      "difference": 318,
+      "state": "Open"
+    }
+  ],
+  "cards": {
+    "Batches": 2,
+    "Unmatched": 2,
+    "Net": 213,
+    "Difference": 715
+  },
+  "fees": [
+    {
+      "payout": "Batch A",
+      "entry": "S4",
+      "fee": 3
+    },
+    {
+      "payout": "Batch A",
+      "entry": "S1",
+      "fee": 6
+    },
+    {
+      "payout": "Batch A",
+      "entry": "S2",
+      "fee": 1
+    }
+  ],
+  "export": [
+    {
+      "id": "Batch A",
+      "provider": "Oak",
+      "close": 47,
+      "entries": 1,
+      "net": 67,
+      "paid": 464,
+      "difference": 397,
+      "state": "Open"
+    },
+    {
+      "id": "Batch A",
+      "provider": "Pine",
+      "close": 40,
+      "entries": 3,
+      "net": 146,
+      "paid": 464,
+      "difference": 318,
+      "state": "Open"
+    }
+  ]
+}

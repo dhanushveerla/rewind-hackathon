@@ -1,0 +1,1 @@
+A color printer becomes available while a retried job is still printing. Which jobs will be suggested next? Show that the retry has not completed.

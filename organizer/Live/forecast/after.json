@@ -1,0 +1,116 @@
+{
+  "plans": [
+    {
+      "id": "739-2",
+      "sku": "Bagel",
+      "store": "East",
+      "day": 10,
+      "as_of": 9,
+      "on_hand": 0,
+      "pack": 5,
+      "price": 1,
+      "weight": 2,
+      "actual": null
+    },
+    {
+      "id": "739-1",
+      "sku": "Yam",
+      "store": "East",
+      "day": 10,
+      "as_of": 11,
+      "on_hand": 0,
+      "pack": 4,
+      "price": 2,
+      "weight": 1,
+      "actual": 13
+    },
+    {
+      "id": "739-3",
+      "sku": "Yam",
+      "store": "West",
+      "day": 10,
+      "as_of": 9,
+      "on_hand": 0,
+      "pack": 1,
+      "price": 1,
+      "weight": 1,
+      "actual": null
+    }
+  ],
+  "sales": [
+    {
+      "sku": "Yam",
+      "store": "East",
+      "day": 4,
+      "arrival": 4,
+      "revision": 1,
+      "units": 3
+    },
+    {
+      "sku": "Yam",
+      "store": "East",
+      "day": 5,
+      "arrival": 5,
+      "revision": 1,
+      "units": 6
+    },
+    {
+      "sku": "Yam",
+      "store": "East",
+      "day": 6,
+      "arrival": 6,
+      "revision": 1,
+      "units": 14
+    },
+    {
+      "sku": "Yam",
+      "store": "East",
+      "day": 7,
+      "arrival": 7,
+      "revision": 1,
+      "units": 24
+    },
+    {
+      "sku": "Yam",
+      "store": "West",
+      "day": 9,
+      "arrival": 9,
+      "revision": 1,
+      "units": 55
+    },
+    {
+      "sku": "Yam",
+      "store": "East",
+      "day": 6,
+      "arrival": 11,
+      "revision": 2,
+      "units": 80
+    },
+    {
+      "sku": "Yam",
+      "store": "East",
+      "day": 11,
+      "arrival": 9,
+      "revision": 1,
+      "units": 60
+    },
+    {
+      "sku": "Bagel",
+      "store": "East",
+      "day": 8,
+      "arrival": 8,
+      "revision": 1,
+      "units": 12
+    },
+    {
+      "sku": "Yam",
+      "store": "East",
+      "day": 2,
+      "arrival": 2,
+      "revision": 1,
+      "units": 70
+    }
+  ],
+  "budget": 22,
+  "quantile": 0.75
+}

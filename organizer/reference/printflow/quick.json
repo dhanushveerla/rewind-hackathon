@@ -1,0 +1,62 @@
+{
+  "jobs": [
+    {
+      "id": "871",
+      "name": "Guide",
+      "queued": 2,
+      "mode": "Color",
+      "pages": 5
+    },
+    {
+      "id": "872",
+      "name": "Slides",
+      "queued": 1,
+      "mode": "Mono",
+      "pages": 8
+    },
+    {
+      "id": "873",
+      "name": "Notes",
+      "queued": 3,
+      "mode": "Mono",
+      "pages": 11
+    }
+  ],
+  "events": [
+    {
+      "id": "E1",
+      "job": "871",
+      "tick": 2,
+      "sequence": 0,
+      "action": "start",
+      "attempt": "one",
+      "printer": "P1"
+    },
+    {
+      "id": "E2",
+      "job": "871",
+      "tick": 3,
+      "sequence": 0,
+      "action": "finished",
+      "attempt": "one",
+      "printer": "P1"
+    }
+  ],
+  "printers": [
+    {
+      "id": "P1",
+      "modes": [
+        "Mono",
+        "Color"
+      ]
+    },
+    {
+      "id": "P2",
+      "modes": [
+        "Mono"
+      ]
+    }
+  ],
+  "as_of": 12,
+  "status": "Done"
+}

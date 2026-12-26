@@ -1,0 +1,142 @@
+{
+  "reports": [
+    {
+      "id": "89-17",
+      "workspace": "North",
+      "actor_workspace": "North",
+      "kind": "login",
+      "minute": 8,
+      "observed": "recorded",
+      "role": "admin",
+      "verification": "rejected",
+      "approval": "approved",
+      "session": ""
+    },
+    {
+      "id": "89-24",
+      "workspace": "North",
+      "actor_workspace": "North",
+      "kind": "change",
+      "minute": 16,
+      "observed": "recorded",
+      "role": "editor",
+      "verification": "verified",
+      "approval": "approved",
+      "session": ""
+    },
+    {
+      "id": "89-28",
+      "workspace": "North",
+      "actor_workspace": "South",
+      "kind": "change",
+      "minute": 8,
+      "observed": "recorded",
+      "role": "admin",
+      "verification": "verified",
+      "approval": "approved",
+      "session": ""
+    },
+    {
+      "id": "89-37",
+      "workspace": "North",
+      "actor_workspace": "North",
+      "kind": "download",
+      "minute": 19,
+      "observed": "recorded",
+      "role": "admin",
+      "verification": "verified",
+      "approval": "pending",
+      "session": ""
+    },
+    {
+      "id": "89-41",
+      "workspace": "North",
+      "actor_workspace": "North",
+      "kind": "activity",
+      "minute": 19,
+      "observed": "recorded",
+      "role": "admin",
+      "verification": "verified",
+      "approval": "approved",
+      "session": "root"
+    },
+    {
+      "id": "89-55",
+      "workspace": "North",
+      "actor_workspace": "North",
+      "kind": "activity",
+      "minute": 22,
+      "observed": "recorded",
+      "role": "admin",
+      "verification": "verified",
+      "approval": "approved",
+      "session": "leaf"
+    },
+    {
+      "id": "89-68",
+      "workspace": "North",
+      "actor_workspace": "North",
+      "kind": "login",
+      "minute": 20,
+      "observed": "denied",
+      "role": "admin",
+      "verification": "rejected",
+      "approval": "approved",
+      "session": ""
+    },
+    {
+      "id": "89-71",
+      "workspace": "North",
+      "actor_workspace": "North",
+      "kind": "activity",
+      "minute": 40,
+      "observed": "recorded",
+      "role": "admin",
+      "verification": "verified",
+      "approval": "approved",
+      "session": "leaf"
+    },
+    {
+      "id": "89-93",
+      "workspace": "South",
+      "actor_workspace": "South",
+      "kind": "download",
+      "minute": 12,
+      "observed": "recorded",
+      "role": "admin",
+      "verification": "verified",
+      "approval": "approved",
+      "session": ""
+    }
+  ],
+  "session_records": [
+    {
+      "session": "root",
+      "minute": 1,
+      "order": 0,
+      "state": "open",
+      "parent": ""
+    },
+    {
+      "session": "root",
+      "minute": 9,
+      "order": 0,
+      "state": "closed",
+      "parent": ""
+    },
+    {
+      "session": "branch",
+      "minute": 2,
+      "order": 0,
+      "state": "open",
+      "parent": "root"
+    },
+    {
+      "session": "leaf",
+      "minute": 3,
+      "order": 0,
+      "state": "open",
+      "parent": "branch"
+    }
+  ]
+}

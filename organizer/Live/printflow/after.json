@@ -1,0 +1,110 @@
+{
+  "jobs": [
+    {
+      "id": "891",
+      "name": "Guide",
+      "queued": 2,
+      "mode": "Color",
+      "pages": 5
+    },
+    {
+      "id": "892",
+      "name": "Slides",
+      "queued": 1,
+      "mode": "Mono",
+      "pages": 8
+    },
+    {
+      "id": "893",
+      "name": "Notes",
+      "queued": 3,
+      "mode": "Mono",
+      "pages": 11
+    },
+    {
+      "id": "894",
+      "name": "Poster",
+      "queued": 4,
+      "mode": "Color",
+      "pages": 14
+    }
+  ],
+  "events": [
+    {
+      "id": "E7",
+      "job": "891",
+      "tick": 7,
+      "sequence": 0,
+      "action": "finished",
+      "attempt": "two",
+      "printer": "P1"
+    },
+    {
+      "id": "E1",
+      "job": "891",
+      "tick": 2,
+      "sequence": 0,
+      "action": "start",
+      "attempt": "one",
+      "printer": "P1"
+    },
+    {
+      "id": "E6",
+      "job": "891",
+      "tick": 6,
+      "sequence": 0,
+      "action": "finished",
+      "attempt": "one",
+      "printer": "P1"
+    },
+    {
+      "id": "E5",
+      "job": "891",
+      "tick": 5,
+      "sequence": 0,
+      "action": "start",
+      "attempt": "two",
+      "printer": "P1"
+    },
+    {
+      "id": "E4",
+      "job": "891",
+      "tick": 4,
+      "sequence": 0,
+      "action": "expired",
+      "attempt": "one",
+      "printer": "P1"
+    },
+    {
+      "id": "E7",
+      "job": "891",
+      "tick": 7,
+      "sequence": 0,
+      "action": "finished",
+      "attempt": "two",
+      "printer": "P1"
+    }
+  ],
+  "printers": [
+    {
+      "id": "P1",
+      "modes": [
+        "Mono",
+        "Color"
+      ]
+    },
+    {
+      "id": "P2",
+      "modes": [
+        "Mono"
+      ]
+    },
+    {
+      "id": "P3",
+      "modes": [
+        "Color"
+      ]
+    }
+  ],
+  "as_of": 6
+}

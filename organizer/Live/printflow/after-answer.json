@@ -1,0 +1,78 @@
+{
+  "rows": [
+    {
+      "id": "892",
+      "name": "Slides",
+      "queued": 1,
+      "pages": 8,
+      "mode": "Mono",
+      "state": "Waiting",
+      "printer": "\u2014"
+    },
+    {
+      "id": "891",
+      "name": "Guide",
+      "queued": 2,
+      "pages": 5,
+      "mode": "Color",
+      "state": "Printing",
+      "printer": "P1"
+    },
+    {
+      "id": "893",
+      "name": "Notes",
+      "queued": 3,
+      "pages": 11,
+      "mode": "Mono",
+      "state": "Waiting",
+      "printer": "\u2014"
+    },
+    {
+      "id": "894",
+      "name": "Poster",
+      "queued": 4,
+      "pages": 14,
+      "mode": "Color",
+      "state": "Waiting",
+      "printer": "\u2014"
+    }
+  ],
+  "cards": {
+    "Waiting": 3,
+    "Printing": 1,
+    "Printed pages": 0,
+    "Assignments": 2
+  },
+  "plan": [
+    {
+      "job": "892",
+      "printer": "P2"
+    },
+    {
+      "job": "894",
+      "printer": "P3"
+    }
+  ],
+  "export": [
+    {
+      "id": "892",
+      "state": "Waiting",
+      "printer": "\u2014"
+    },
+    {
+      "id": "891",
+      "state": "Printing",
+      "printer": "P1"
+    },
+    {
+      "id": "893",
+      "state": "Waiting",
+      "printer": "\u2014"
+    },
+    {
+      "id": "894",
+      "state": "Waiting",
+      "printer": "\u2014"
+    }
+  ]
+}

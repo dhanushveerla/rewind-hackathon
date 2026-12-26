@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RE:WIND</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand">RE:WIND <span id="domain"></span></div>
+  <a href="/guide" target="_blank" rel="noopener">Project guide</a>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 id="title"></h1><p id="purpose"></p></div>
+    <div class="toolbar"><button id="quick">Quick example</button><button id="sample">Full sample</button>
+      <label class="button">Open JSON<input id="upload" type="file" accept=".json,application/json"></label></div>
+  </div>
+  <details class="hint" open>
+    <summary>Start here</summary>
+    <p id="walkthrough"></p><p id="expectation"></p>
+  </details>
+  <p id="message" role="status" aria-live="polite"></p>
+  <div id="cards" class="cards"></div>
+  <section class="panel">
+    <div class="section-head">
+      <h2>Results</h2>
+      <div class="toolbar"><label><span id="scope-label"></span><select id="scope"></select></label>
+        <label id="number-label" hidden><span id="number-caption"></span><input type="number" id="number"></label>
+        <button id="export" class="primary">Download report</button></div>
+    </div>
+    <div class="table-box"><table id="report"></table></div>
+    <p class="empty" id="report-empty" hidden>No rows match.</p>
+  </section>
+  <section class="panel" id="secondary" hidden>
+    <h2 id="secondary-title"></h2><div class="table-box"><table id="support"></table></div>
+    <p class="empty" id="support-empty" hidden>No rows to show.</p>
+  </section>
+  <section class="panel">
+    <div class="section-head"><h2>Source records</h2><label><span class="sr-only">Record type</span><select id="source-type"></select></label></div>
+    <div class="table-box source"><table id="source"></table></div>
+    <p class="empty" id="source-empty" hidden>No records in this example. Open Full sample to see more.</p>
+  </section>
+  <details class="panel developer">
+    <summary>Edit the input and compare runs</summary>
+    <p>Change one record to test your prediction. Use the same input before and after a code change.</p>
+    <div class="toolbar"><button id="save-input">Download input</button><button id="apply">Run edited JSON</button>
+      <button id="pin">Save checkpoint</button><button id="restore" disabled>Restore checkpoint</button></div>
+    <div class="split"><label>Input<textarea id="edit" spellcheck="false"></textarea></label>
+      <div><span>Output</span><pre id="output"></pre></div></div>
+  </details>
+</main>
+</body>
+</html>
