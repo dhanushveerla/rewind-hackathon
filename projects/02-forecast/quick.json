@@ -1,0 +1,61 @@
+{
+  "plans": [
+    {
+      "id": "700-1",
+      "sku": "Yam",
+      "store": "East",
+      "day": 10,
+      "as_of": 9,
+      "on_hand": 0,
+      "pack": 4,
+      "price": 2,
+      "weight": 1,
+      "actual": 13
+    },
+    {
+      "id": "700-2",
+      "sku": "Bagel",
+      "store": "East",
+      "day": 10,
+      "as_of": 9,
+      "on_hand": 0,
+      "pack": 5,
+      "price": 1,
+      "weight": 2,
+      "actual": null
+    },
+    {
+      "id": "700-3",
+      "sku": "Yam",
+      "store": "West",
+      "day": 10,
+      "as_of": 9,
+      "on_hand": 0,
+      "pack": 1,
+      "price": 1,
+      "weight": 1,
+      "actual": null
+    }
+  ],
+  "sales": [
+    {
+      "sku": "Yam",
+      "store": "East",
+      "day": 9,
+      "arrival": 9,
+      "revision": 1,
+      "units": 3
+    },
+    {
+      "sku": "Bagel",
+      "store": "East",
+      "day": 9,
+      "arrival": 9,
+      "revision": 1,
+      "units": 1
+    }
+  ],
+  "budget": 20,
+  "quantile": 0.75,
+  "store": "East"
+}

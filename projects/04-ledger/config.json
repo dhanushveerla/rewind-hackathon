@@ -1,0 +1,26 @@
+{
+  "title": "LedgerLens",
+  "domain": "Data Science and engineering",
+  "short": "Reconcile payment records against bank payouts.",
+  "beginner": "Open Quick example. Compare Net with Paid. The bank paid less than expected. Follow the sign of the difference, filter by provider and check the downloaded rows.",
+  "expected": "For Pine, Net is 19 cents and Paid is 18 cents. Difference is \u22121 cent. Oak appears only under its own provider or All.",
+  "control": "provider",
+  "label": "Provider",
+  "options": "payouts",
+  "field": "provider",
+  "detail": "entries",
+  "secondary": [
+    "fees",
+    "Fee allocation"
+  ],
+  "sources": [
+    [
+      "entries",
+      "Ledger entries"
+    ],
+    [
+      "payouts",
+      "Bank payouts"
+    ]
+  ]
+}

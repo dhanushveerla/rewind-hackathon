@@ -1,0 +1,30 @@
+{
+  "title": "StockCast",
+  "domain": "AI and ML",
+  "short": "Turn recent sales into replenishment orders.",
+  "beginner": "Open Quick example. Change the store and inspect the plans. Compare the forecast with the actual quantity where one is available. Download the proposed order.",
+  "expected": "East has two plans. The Yam plan forecasts three units. It requests one pack of four.",
+  "control": "store",
+  "label": "Store",
+  "options": "plans",
+  "field": "store",
+  "detail": "sales",
+  "secondary": null,
+  "number": [
+    "budget",
+    "Budget (cents)",
+    0,
+    10000,
+    1
+  ],
+  "sources": [
+    [
+      "sales",
+      "Sales history"
+    ],
+    [
+      "plans",
+      "Order plans"
+    ]
+  ]
+}
