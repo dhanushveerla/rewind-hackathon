@@ -1,41 +1,30 @@
 # LedgerLens
 
-A shop compares the money a payment provider sent with its own sales, refunds and fees. Build a report that explains when and why a payout differs.
+Offline payment-reconciliation workspace comparing expected ledger totals against bank payouts.
 
-## Start here
+## Launch on Windows
 
-Open a terminal in this folder and run python app.py. Open the address it prints. Use Python 3.10 or newer. On Windows, py app.py also works. On macOS or Linux, try python3 app.py.
+Requires **Python 3.10 or newer** (no extra packages needed).
 
-1. Open Quick example. Compare Net with Paid. The bank paid less than expected. Follow the sign of the difference, filter by provider and check the downloaded rows.
-2. For Pine, Net is 19 cents and Paid is 18 cents. Difference is −1 cent. Oak appears only under its own provider or All.
-3. Open **Full sample**. Try to reproduce one discrepancy with a smaller input. Use **Project guide** to see how the tool should behave.
+1. Open this folder (`04-ledger`) in File Explorer, click the address bar, type `cmd` (or `powershell`), and press **Enter**.
+2. Run:
+   ```bat
+   py app.py
+   ```
+   (Or `python app.py` on Windows; `python3 app.py` on macOS/Linux.)
+3. Open the exact `http://127.0.0.1:...` address printed in the terminal.
+4. Keep the terminal open while working. Press `Ctrl+C` to stop. Restart after editing Python files.
 
-## What to show
+## Workspace overview
 
-Trace a refund and a correction from input to payout. Replay a correction on both sides of the closing time and show how your report accounts for every cent of the fee.
+- **Practice dataset** (`quick.json`): loads on startup with provider `Pine` selected (expected Net 19¢, Paid 18¢).
+- **Full sample** (`sample.json`): multi-currency sales, refunds, revisions, and closing-time boundary entries.
+- **Open JSON**: load any custom JSON input file under 2 MB.
+- **Reference rules** (`/guide`): complete expected behavior rules.
+- **Edit JSON & compare runs**: expandable panel for testing minimal inputs, saving checkpoints, and copying output JSON.
 
-Submit the changed project, two repeatable tests and a short explanation. Show the smallest example that failed before your fix. Show another part of the app that still works. Be ready to predict and explain the result on a fresh input. AI tools are allowed.
+See **REWIND Participant Guide.docx** for the problem statement, narrated walkthrough, repair goals, and submission checklist.
 
-All names and payments are fictional. Amounts are integer minor units. The report expresses money in settlement cents.
+## Judging interface
 
-## How it should work
-
-### Rebuild each close
-
-For every payout use entries posted through its close hour inclusive. Keep one entry per ID, using the greatest (posted, revision). A retained void entry removes that ID. Exclude retained entries effective after close. Replay the rest by effective hour, then ID. Track refund balances across the whole replay before selecting the payout.
-
-### Validate and match
-
-A refund must reference a preceding sale in the same currency and fit within its remaining original-currency balance. Ignore an invalid refund entirely. Once validated, include entries whose provider and batch match the payout’s provider and ID. Unrelated batches may contain earlier refunds against the same sale.
-
-### Convert and reconcile
-
-Use the rational rate for the currency and day, where day is effective hour divided by 24 rounded down. Multiply each entry and round half up to a whole cent before assigning its sign. Sales add and refunds subtract. Net subtracts the payout fee. Difference is Paid minus Net. Zero is Matched.
-
-### Allocate the fee
-
-Split the fee across positive converted sales in proportion to their converted amounts. Start with whole cents rounded down. Give remaining cents to largest fractional remainders first, breaking ties by entry ID. Omit the breakdown when there are no positive sales.
-
-### Show and export
-
-Filter by provider. Sort by closing time descending and ID ascending for ties. Totals use the visible payouts. Export the exact visible rows, including status.
+`engine.run(batch)` returns `rows`, `cards`, `fees`, and `export`. All names, amounts, and payouts are fictional integer minor units.

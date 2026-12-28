@@ -1,11 +1,15 @@
 {
+  "slug": "printflow",
   "title": "PrintFlow",
-  "domain": "IT and distributed systems",
-  "short": "Recover a print queue and schedule the next jobs.",
-  "beginner": "Open Quick example. Switch the status filter to Done. Look at the printed-page count. Download the queue and compare it with the jobs that are visible.",
-  "expected": "The completed Guide has five printed pages. Done shows only that job. The upcoming assignment suggestions stay available when the table is filtered.",
+  "domain": "IT & distributed systems",
+  "offlineBadge": "Offline · Queue simulator",
+  "short": "Rebuild a print room queue from its activity log and assign waiting jobs to idle printers.",
+  "resultsTitle": "Print queue",
+  "exportLabel": "Download dispatch",
+  "exportFile": "printflow-dispatch.json",
   "control": "status",
   "label": "Job status",
+  "allLabel": "All statuses",
   "options": null,
   "field": null,
   "choices": [
@@ -17,8 +21,11 @@
   "detail": "events",
   "secondary": [
     "plan",
-    "Dispatch suggestions"
+    "Suggested assignments"
   ],
+  "secondaryNote": "Room-wide idle printer schedule — not affected by the Job status filter.",
+  "emptyReport": "No jobs match this status. Try choosing All statuses or loading another dataset.",
+  "emptySecondary": "No waiting jobs can be assigned to idle printers right now.",
   "number": [
     "as_of",
     "Replay through tick",
@@ -26,6 +33,16 @@
     99999,
     1
   ],
+  "numberUnit": "",
+  "advancedTitle": "Replay controls",
+  "advancedNote": "A tick is a time marker. Set a cutoff to replay only activity through that tick (inclusive).",
+  "footerNote": "Local print-room simulator using sample logs. Does not contact real printers.",
+  "cardLabels": {
+    "Waiting": "Waiting",
+    "Printing": "Printing",
+    "Printed pages": "Printed pages",
+    "Assignments": "Assignments"
+  },
   "sources": [
     [
       "events",

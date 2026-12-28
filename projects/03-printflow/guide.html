@@ -1,6 +1,72 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PrintFlow guide</title><link rel="stylesheet" href="/style.css">
-<header><div class="wrap nav"><strong>RE:WIND</strong><a href="/">Open project</a></div></header>
-<main class="wrap" style="max-width:860px"><h1>PrintFlow</h1><p>A print room sees jobs wait, start, finish or get cancelled. Rebuild the queue from its activity and send as many waiting jobs as possible to suitable free printers.</p>
-<section class="panel"><h2>Start with the small example</h2><p>Open Quick example. Switch the status filter to Done. Look at the printed-page count. Download the queue and compare it with the jobs that are visible.</p><p>The completed Guide has five printed pages. Done shows only that job. The upcoming assignment suggestions stay available when the table is filtered.</p></section>
-<section class="panel"><h2>How it should work</h2><h3>Replay the activity</h3><p>Start all listed jobs in Waiting. queued is a priority number. Read events by tick, then sequence, then ID ascending, through as_of inclusive. If received_through is given, first keep events received through that time. Missing received is zero. For each ID select the highest revision. Missing revision is zero. A selected event with withdrawn set to true erases that event. Identical deliveries still apply once. Every event refers to a listed job.</p><h3>Keep each attempt separate</h3><p>Start can move a Waiting job to Printing. Cancel may stop a Waiting or Printing job and clears its printer. Done and Cancelled are terminal. expired or finished applies only to a Printing job on the same attempt. Expired clears its printer and returns it to Waiting. Finished sets Done, retains the printer for the report and counts the job pages once.</p><h3>Dispatch idle printers</h3><p>A printer with a Printing job is busy. Give at most one Waiting job to each idle printer that supports its mode. Maximize the number assigned. Compare equal-size schedules in queue order (queued then job ID). At the first difference prefer assigning that job, then prefer the lower printer ID. Use up to eight printers.</p><h3>Show and export</h3><p>Order rows by queued, then ID. Filter the table by job status. Keep the summary and dispatch plan for the whole room. Export the shown rows as id, state and printer in table order. Use a dash for an empty printer.</p></section><section class="panel"><h2>What to show</h2><p>Run the same activity in two file orders. Then make an earlier attempt finish after a retry starts. Show the correct queue and explain how your dispatch uses both printers.</p><p>Submit the changed project, two repeatable tests and a short explanation. Show the smallest example that failed before your fix. Show another part of the app that still works. Be ready to predict and explain the result on a fresh input. AI tools are allowed.</p><p>The app simulates a print room. It does not contact printers. The time control moves through the supplied activity.</p></section></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrintFlow — Reference rules · RE:WIND</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand-group">
+      <div class="brand">RE:WIND <span>IT &amp; distributed systems</span></div>
+      <span class="nav-pill">Offline · Queue simulator</span>
+    </div>
+    <nav class="nav-links" aria-label="Guide navigation">
+      <a href="/">Open workspace</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap guide-main">
+  <h1>PrintFlow — Reference rules</h1>
+  <p>Expected behavior for the offline print-queue replay and printer-dispatch simulator. For the problem statement, guided walkthrough, and submission checklist, open <strong>REWIND Participant Guide.docx</strong>.</p>
+
+  <section class="panel">
+    <h2>Replay the activity feed</h2>
+    <ul>
+      <li>Start every listed job in <code>Waiting</code>. <code>queued</code> is the queue priority number.</li>
+      <li>If <code>received_through</code> is provided, first keep only events received on or before that time (missing <code>received</code> defaults to <code>0</code>).</li>
+      <li>For each event <code>id</code>, keep the highest <code>revision</code> (missing <code>revision</code> defaults to <code>0</code>).</li>
+      <li>A selected event with <code>withdrawn: true</code> erases that event. Duplicate deliveries of the same event apply once.</li>
+      <li>Replay remaining events with <code>tick &lt;= as_of</code> sorted by <code>(tick, sequence, id)</code> ascending.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Track job states and attempts</h2>
+    <ul>
+      <li><code>start</code> moves a <code>Waiting</code> job to <code>Printing</code> on the specified <code>attempt</code> and <code>printer</code>.</li>
+      <li><code>cancel</code> moves a <code>Waiting</code> or <code>Printing</code> job to <code>Cancelled</code> and clears its printer.</li>
+      <li><code>Done</code> and <code>Cancelled</code> are terminal states and cannot be restarted.</li>
+      <li><code>expired</code> and <code>finished</code> apply only when the job is <code>Printing</code> on the matching <code>attempt</code>.</li>
+      <li><code>expired</code> clears the printer and returns the job to <code>Waiting</code>. <code>finished</code> marks it <code>Done</code>, keeps the printer name for reporting, and counts its <code>pages</code> once.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Dispatch idle printers</h2>
+    <ul>
+      <li>Any printer assigned to a currently <code>Printing</code> job is busy.</li>
+      <li>Assign at most one <code>Waiting</code> job to each idle printer that supports the job's <code>mode</code>.</li>
+      <li>Maximize the total number of assigned jobs.</li>
+      <li>Compare equal-size schedules in queue order (<code>queued</code> ascending, then job <code>id</code> ascending). At the first difference, prefer assigning that job, then prefer the lower printer <code>id</code>.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Display and export</h2>
+    <ul>
+      <li>Order rows by <code>queued</code> ascending, then <code>id</code> ascending.</li>
+      <li>Filter the job table by <code>status</code> (or <code>All</code>). Keep summary cards (including <code>Printed pages</code> across completed jobs) and <code>Suggested assignments</code> room-wide.</li>
+      <li>Export the displayed rows in table order with columns <code>id</code>, <code>state</code>, and <code>printer</code> (use <code>—</code> when empty).</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Judging interface</h2>
+    <p>Automated checks import <code>engine.run(batch)</code> and read <code>rows</code>, <code>cards</code>, <code>plan</code>, and <code>export</code>. PrintFlow runs locally and never contacts real printers.</p>
+  </section>
+</main>
+</body>
+</html>

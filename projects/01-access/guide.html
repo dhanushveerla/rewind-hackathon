@@ -1,6 +1,73 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Access Review guide</title><link rel="stylesheet" href="/style.css">
-<header><div class="wrap nav"><strong>RE:WIND</strong><a href="/">Open project</a></div></header>
-<main class="wrap" style="max-width:860px"><h1>Admin Access Review</h1><p>A local dashboard receives fictional sign-in and admin activity records. Review the records and show where the recorded outcome disagrees with the evidence.</p>
-<section class="panel"><h2>Start with the small example</h2><p>Open Quick example. Select North. Find the sign-in marked Clear even though the verification record was rejected. Compare the row, the findings count and the downloaded report.</p><p>North should show two rows, with one finding. South appears only when you select South or All workspaces.</p></section>
-<section class="panel"><h2>How it should work</h2><h3>Pick the right records</h3><p>The workspace control selects the target workspace in each report. All shows every report. Show most recent first by minute, with ID ascending when minutes match. Cards reflect the selected list. Findings counts rows marked Review.</p><h3>Read the recorded outcome</h3><p>A row marked denied is Clear. For a recorded action, review a sign-in when verification is rejected. Review an admin change when role differs from admin. Review a change or download when actor_workspace differs from workspace. Review a download unless approval is approved. Use the existing reason labels. A row may have more than one reason.</p><h3>Reconstruct session evidence</h3><p>Use only session records received through known_through, if given. If received is absent, use minute. For each (session, minute, order), retain the highest revision. Missing revision is zero. A retained withdrawn record erases that status change. For a recorded action with a session, use its latest remaining status at or before the report minute. Sort equal minutes by order, with the higher order later. Follow the parent on that status to its own latest status at the same minute. A closed session anywhere on this path adds Closed session once. A missing record ends the path. Stop on a repeated session.</p><h3>Share the summary</h3><p>Export the displayed rows in order, without the evidence column. Keep evidence in the local view. Counts and exported rows must agree with the current selection.</p></section><section class="panel"><h2>What to show</h2><p>Show one legitimate activity and one finding. Explain what led to each result. Then replay a session whose status changed and show what the reviewer should see at two different times.</p><p>Submit the changed project, two repeatable tests and a short explanation. Show the smallest example that failed before your fix. Show another part of the app that still works. Be ready to predict and explain the result on a fresh input. AI tools are allowed.</p><p>This project replays fictional evidence. There is no login service, password entry, account data or protected operation.</p></section></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Access Review — Reference rules · RE:WIND</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand-group">
+      <div class="brand">RE:WIND <span>Cybersecurity</span></div>
+      <span class="nav-pill">Offline · Synthetic records</span>
+    </div>
+    <nav class="nav-links" aria-label="Guide navigation">
+      <a href="/">Open workspace</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap guide-main">
+  <h1>Admin Access Review — Reference rules</h1>
+  <p>Expected behavior for the offline evidence-review workspace. For the problem statement, guided walkthrough, and submission checklist, open <strong>REWIND Participant Guide.docx</strong>.</p>
+
+  <section class="panel">
+    <h2>Select and order records</h2>
+    <ul>
+      <li>The <code>workspace</code> control filters by the target <code>workspace</code> field on each report. <code>All</code> includes every report.</li>
+      <li>Sort rows newest first by <code>minute</code> descending, breaking ties by <code>id</code> ascending.</li>
+      <li>Summary cards reflect the currently selected list. <code>Findings</code> counts rows marked <code>Review</code>.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Evaluate recorded outcomes</h2>
+    <ul>
+      <li>Any row with <code>observed</code> equal to <code>denied</code> is <code>Clear</code>.</li>
+      <li>For a <code>recorded</code> row, flag:
+        <ul>
+          <li>A sign-in (<code>login</code>) when <code>verification</code> is <code>rejected</code> (<code>Verification disagreed</code>).</li>
+          <li>An admin change (<code>change</code>) when <code>role</code> differs from <code>admin</code> (<code>Role disagreed</code>).</li>
+          <li>A <code>change</code> or <code>download</code> when <code>actor_workspace</code> differs from <code>workspace</code> (<code>Workspace disagreed</code>).</li>
+          <li>A <code>download</code> unless <code>approval</code> is <code>approved</code> (<code>Approval missing</code>).</li>
+        </ul>
+      </li>
+      <li>A single row may carry more than one evidence reason.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Reconstruct session evidence</h2>
+    <ul>
+      <li>Use only session records received through <code>known_through</code>, if provided. If <code>received</code> is absent, use <code>minute</code>.</li>
+      <li>For each <code>(session, minute, order)</code> key, retain the entry with the highest <code>revision</code> (missing <code>revision</code> defaults to <code>0</code>).</li>
+      <li>A retained <code>withdrawn</code> record erases that status change.</li>
+      <li>For a <code>recorded</code> action linked to a <code>session</code>, take that session's latest remaining status at or before the report's <code>minute</code> (sorting equal minutes by <code>order</code> ascending).</li>
+      <li>Follow the <code>parent</code> field on that status to the parent's own latest status at the same report minute. Stop on a missing record or a repeated session (cycle).</li>
+      <li>If any session along that chain is <code>closed</code>, add <code>Closed session</code> once.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Shareable export</h2>
+    <p>Export the displayed rows in order, omitting the <code>evidence</code> column. Keep detailed evidence in the local table view. Card counts and exported rows must match the active workspace selection.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Judging interface</h2>
+    <p>Automated checks import <code>engine.run(batch)</code> and read <code>rows</code>, <code>cards</code>, and <code>export</code>. This app uses fictional records only — no login service, passwords, or real accounts.</p>
+  </section>
+</main>
+</body>
+</html>

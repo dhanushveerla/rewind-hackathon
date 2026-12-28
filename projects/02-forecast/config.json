@@ -1,11 +1,15 @@
 {
+  "slug": "stockcast",
   "title": "StockCast",
-  "domain": "AI and ML",
-  "short": "Turn recent sales into replenishment orders.",
-  "beginner": "Open Quick example. Change the store and inspect the plans. Compare the forecast with the actual quantity where one is available. Download the proposed order.",
-  "expected": "East has two plans. The Yam plan forecasts three units. It requests one pack of four.",
+  "domain": "AI & ML",
+  "offlineBadge": "Offline · Local forecast",
+  "short": "Turn recent store sales into demand forecasts, pack requests, and budget-aware purchase orders.",
+  "resultsTitle": "Order plans",
+  "exportLabel": "Download order",
+  "exportFile": "stockcast-order.json",
   "control": "store",
   "label": "Store",
+  "allLabel": "All stores",
   "options": "plans",
   "field": "store",
   "detail": "sales",
@@ -17,6 +21,21 @@
     10000,
     1
   ],
+  "numberUnit": "¢",
+  "advancedTitle": "Budget controls",
+  "advancedNote": "Set the spending limit (in integer cents) available for the displayed store plans.",
+  "emptyReport": "No order plans match this store. Try choosing All stores or loading another dataset.",
+  "footerNote": "Offline quantile forecasting using sample sales records. No external models or network calls.",
+  "cardLabels": {
+    "Plans": "Plans shown",
+    "Mean error": "Mean error",
+    "Units to buy": "Units to buy",
+    "Spend": "Spend (¢)"
+  },
+  "columnLabels": {
+    "order": "Order qty",
+    "request": "Requested qty"
+  },
   "sources": [
     [
       "sales",

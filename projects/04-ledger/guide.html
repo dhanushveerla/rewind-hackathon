@@ -1,6 +1,79 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LedgerLens guide</title><link rel="stylesheet" href="/style.css">
-<header><div class="wrap nav"><strong>RE:WIND</strong><a href="/">Open project</a></div></header>
-<main class="wrap" style="max-width:860px"><h1>LedgerLens</h1><p>A shop compares the money a payment provider sent with its own sales, refunds and fees. Build a report that explains when and why a payout differs.</p>
-<section class="panel"><h2>Start with the small example</h2><p>Open Quick example. Compare Net with Paid. The bank paid less than expected. Follow the sign of the difference, filter by provider and check the downloaded rows.</p><p>For Pine, Net is 19 cents and Paid is 18 cents. Difference is −1 cent. Oak appears only under its own provider or All.</p></section>
-<section class="panel"><h2>How it should work</h2><h3>Rebuild each close</h3><p>For every payout use entries posted through its close hour inclusive. Keep one entry per ID, using the greatest (posted, revision). A retained void entry removes that ID. Exclude retained entries effective after close. Replay the rest by effective hour, then ID. Track refund balances across the whole replay before selecting the payout.</p><h3>Validate and match</h3><p>A refund must reference a preceding sale in the same currency and fit within its remaining original-currency balance. Ignore an invalid refund entirely. Once validated, include entries whose provider and batch match the payout’s provider and ID. Unrelated batches may contain earlier refunds against the same sale.</p><h3>Convert and reconcile</h3><p>Use the rational rate for the currency and day, where day is effective hour divided by 24 rounded down. Multiply each entry and round half up to a whole cent before assigning its sign. Sales add and refunds subtract. Net subtracts the payout fee. Difference is Paid minus Net. Zero is Matched.</p><h3>Allocate the fee</h3><p>Split the fee across positive converted sales in proportion to their converted amounts. Start with whole cents rounded down. Give remaining cents to largest fractional remainders first, breaking ties by entry ID. Omit the breakdown when there are no positive sales.</p><h3>Show and export</h3><p>Filter by provider. Sort by closing time descending and ID ascending for ties. Totals use the visible payouts. Export the exact visible rows, including status.</p></section><section class="panel"><h2>What to show</h2><p>Trace a refund and a correction from input to payout. Replay a correction on both sides of the closing time and show how your report accounts for every cent of the fee.</p><p>Submit the changed project, two repeatable tests and a short explanation. Show the smallest example that failed before your fix. Show another part of the app that still works. Be ready to predict and explain the result on a fresh input. AI tools are allowed.</p><p>All names and payments are fictional. Amounts are integer minor units. The report expresses money in settlement cents.</p></section></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LedgerLens — Reference rules · RE:WIND</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand-group">
+      <div class="brand">RE:WIND <span>Data Science</span></div>
+      <span class="nav-pill">Offline · Fictional payments</span>
+    </div>
+    <nav class="nav-links" aria-label="Guide navigation">
+      <a href="/">Open workspace</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap guide-main">
+  <h1>LedgerLens — Reference rules</h1>
+  <p>Expected behavior for the offline payment-reconciliation workspace. For the problem statement, guided walkthrough, and submission checklist, open <strong>REWIND Participant Guide.docx</strong>.</p>
+
+  <section class="panel">
+    <h2>Rebuild each payout close</h2>
+    <ul>
+      <li>For each payout, consider only ledger entries with <code>posted &lt;= close</code>.</li>
+      <li>Keep one entry per <code>id</code>, selecting the highest <code>(posted, revision)</code> pair.</li>
+      <li>A retained <code>void</code> entry removes that <code>id</code>. Exclude retained entries whose <code>effective</code> hour is after <code>close</code>.</li>
+      <li>Replay remaining entries ordered by <code>(effective, id)</code> ascending. Track refund balances across the entire replay before filtering to one payout.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Validate refunds and match payouts</h2>
+    <ul>
+      <li>A refund must reference a preceding sale (<code>parent</code>) in the same <code>currency</code> and must not exceed that sale's remaining original-currency balance.</li>
+      <li>Ignore invalid refunds completely without changing the sale's balance.</li>
+      <li>After validation, match entries whose <code>provider</code> and <code>batch</code> both equal the payout's <code>provider</code> and <code>id</code>.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Convert and reconcile amounts</h2>
+    <ul>
+      <li>Convert each entry using the rational exchange rate for its <code>currency</code> and day (<code>effective // 24</code>).</li>
+      <li>Round each converted magnitude <strong>half up</strong> to the nearest integer settlement cent before applying sign (sales add, refunds subtract).</li>
+      <li><code>net = sum(signed_entries) - fee</code>.</li>
+      <li><code>difference = paid - net</code> (so an underpayment is negative). <code>0</code> is <code>Matched</code>; any nonzero difference is <code>Open</code>.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Allocate payout fees</h2>
+    <ul>
+      <li>Split <code>fee</code> across positive converted sales in proportion to their converted amounts.</li>
+      <li>Start from each entry's floored whole-cent share.</li>
+      <li>Distribute remaining cents to entries with the largest fractional remainders first, breaking ties by entry <code>id</code> ascending.</li>
+      <li>Omit fee rows when a payout has no positive sales.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Display and export</h2>
+    <ul>
+      <li>Filter payouts by <code>provider</code> (or <code>All</code>). Sort by <code>close</code> descending, breaking ties by <code>id</code> ascending.</li>
+      <li>Summary cards reflect only the visible payouts.</li>
+      <li>Export the exact visible rows, including the <code>state</code> (status) column.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Judging interface</h2>
+    <p>Automated checks import <code>engine.run(batch)</code> and read <code>rows</code>, <code>cards</code>, <code>fees</code>, and <code>export</code>. All amounts are fictional integer minor units.</p>
+  </section>
+</main>
+</body>
+</html>

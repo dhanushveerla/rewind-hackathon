@@ -1,11 +1,15 @@
 {
+  "slug": "ledgerlens",
   "title": "LedgerLens",
-  "domain": "Data Science and engineering",
-  "short": "Reconcile payment records against bank payouts.",
-  "beginner": "Open Quick example. Compare Net with Paid. The bank paid less than expected. Follow the sign of the difference, filter by provider and check the downloaded rows.",
-  "expected": "For Pine, Net is 19 cents and Paid is 18 cents. Difference is \u22121 cent. Oak appears only under its own provider or All.",
+  "domain": "Data Science",
+  "offlineBadge": "Offline · Fictional payments",
+  "short": "Reconcile payment entries against bank payouts and explain expected vs. paid differences.",
+  "resultsTitle": "Payout reconciliation",
+  "exportLabel": "Download reconciliation",
+  "exportFile": "ledgerlens-reconciliation.json",
   "control": "provider",
   "label": "Provider",
+  "allLabel": "All providers",
   "options": "payouts",
   "field": "provider",
   "detail": "entries",
@@ -13,6 +17,16 @@
     "fees",
     "Fee allocation"
   ],
+  "secondaryNote": "Per-entry share of each payout fee across positive converted sales.",
+  "emptyReport": "No bank payouts match this provider. Try choosing All providers or loading another dataset.",
+  "emptySecondary": "No positive sales to allocate fees across.",
+  "footerNote": "Offline reconciliation using fictional integer minor-unit records. No live bank or payment APIs.",
+  "cardLabels": {
+    "Batches": "Batches shown",
+    "Unmatched": "Unmatched (Open)",
+    "Net": "Net (¢)",
+    "Difference": "Difference (¢)"
+  },
   "sources": [
     [
       "entries",

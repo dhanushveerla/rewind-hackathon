@@ -1,6 +1,72 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StockCast guide</title><link rel="stylesheet" href="/style.css">
-<header><div class="wrap nav"><strong>RE:WIND</strong><a href="/">Open project</a></div></header>
-<main class="wrap" style="max-width:860px"><h1>StockCast</h1><p>A shop uses recent sales to decide how much stock to order. Different stores sell different quantities. Keep the prediction, the spending limit and the order file consistent.</p>
-<section class="panel"><h2>Start with the small example</h2><p>Open Quick example. Change the store and inspect the plans. Compare the forecast with the actual quantity where one is available. Download the proposed order.</p><p>East has two plans. The Yam plan forecasts three units. It requests one pack of four.</p></section>
-<section class="panel"><h2>How it should work</h2><h3>Choose the history</h3><p>For each plan select the same SKU and store. Use the seven calendar days before the target day. Include records with arrival on or before the plan’s as_of day. Within each sales day keep the largest pair (arrival, revision). A retained row with null units withdraws that day. History counts days with a value. Missing days and withdrawn days contribute no observation.</p><h3>Forecast and request</h3><p>Sort retained unit counts from low to high. Use the item at 1-based index ceil(quantile × count). With no data, forecast zero. Shortage is forecast minus on_hand, with a minimum of zero. Request the fewest whole packs covering the shortage.</p><h3>Build the order</h3><p>Use the budget for the displayed plans only. Consider all allocations of zero or more whole packs up to each request. Maximize the sum of weight × min(quantity ordered, shortage). Prefer lower spend on ties. If still tied, prefer more units on the earliest plan ID that differs. Prices are positive integer cents per unit. Typical inputs have up to 18 plans and a 10,000-cent budget.</p><h3>Show and export</h3><p>Filter plans by store and sort by ID. Mean error is mean absolute forecast error across rows with actuals, to two decimals. No actuals gives no value. Units to buy and Spend use chosen quantities. Export only positive orders, with id, store, item and order.</p></section><section class="panel"><h2>What to show</h2><p>Show one old plan and explain which sales records it could have known about. Change the available spend and show a plan that buys less while improving the amount of demand covered.</p><p>Submit the changed project, two repeatable tests and a short explanation. Show the smallest example that failed before your fix. Show another part of the app that still works. Be ready to predict and explain the result on a fresh input. AI tools are allowed.</p><p>The supplied model is a quantile of recent sales. Keep it offline and reproducible.</p></section></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockCast — Reference rules · RE:WIND</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand-group">
+      <div class="brand">RE:WIND <span>AI &amp; ML</span></div>
+      <span class="nav-pill">Offline · Local forecast</span>
+    </div>
+    <nav class="nav-links" aria-label="Guide navigation">
+      <a href="/">Open workspace</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap guide-main">
+  <h1>StockCast — Reference rules</h1>
+  <p>Expected behavior for the offline forecasting and purchase-order workspace. For the problem statement, guided walkthrough, and submission checklist, open <strong>REWIND Participant Guide.docx</strong>.</p>
+
+  <section class="panel">
+    <h2>Select historical sales</h2>
+    <ul>
+      <li>For each plan, match sales rows with the same <code>sku</code> and <code>store</code>.</li>
+      <li>Use only the seven calendar days strictly before the plan's target <code>day</code> (<code>day - 7</code> through <code>day - 1</code> inclusive).</li>
+      <li>Include only records whose <code>arrival</code> is on or before the plan's <code>as_of</code> day.</li>
+      <li>Within each sales day, keep the row with the largest <code>(arrival, revision)</code> pair.</li>
+      <li>A retained row with <code>units</code> set to <code>null</code> withdraws that day. Missing and withdrawn days contribute no observation. <code>history</code> counts remaining days.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Forecast demand and request packs</h2>
+    <ul>
+      <li>Sort retained unit counts from low to high. Use the item at 1-based index <code>ceil(quantile × count)</code>. With no retained observations, forecast <code>0</code>.</li>
+      <li><code>shortage = max(0, forecast - on_hand)</code>.</li>
+      <li><code>request</code> is the smallest whole number of packs of size <code>pack</code> that covers <code>shortage</code>.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Allocate orders within budget</h2>
+    <ul>
+      <li>Apply <code>budget</code> to the displayed store plans only.</li>
+      <li>Consider all combinations of zero or more whole packs up to each plan's <code>request</code> whose total cost does not exceed <code>budget</code>.</li>
+      <li>Maximize the sum of <code>weight × min(ordered_units, shortage)</code>.</li>
+      <li>Break ties by lower total spend. If still tied, prefer more units on the earliest plan <code>id</code> that differs.</li>
+      <li>Prices are positive integer cents per unit.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Display, metrics, and export</h2>
+    <ul>
+      <li>Filter plans by <code>store</code> (or <code>All</code>) and sort by plan <code>id</code> ascending.</li>
+      <li><code>Mean error</code> is the mean absolute error across plans with a non-null <code>actual</code>, rounded to two decimals (or empty when none have actuals).</li>
+      <li><code>Units to buy</code> and <code>Spend</code> reflect the allocated quantities.</li>
+      <li>Export only positive orders (<code>order &gt; 0</code>) with columns <code>id</code>, <code>store</code>, <code>item</code>, and <code>order</code>.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Judging interface</h2>
+    <p>Automated checks import <code>engine.run(batch)</code> and read <code>rows</code>, <code>cards</code>, and <code>export</code>. Keep the forecast offline and reproducible.</p>
+  </section>
+</main>
+</body>
+</html>
